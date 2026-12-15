@@ -52,10 +52,11 @@ export const featured: Project[] = [
   {
     name: 'YEMU',
     blurb:
-      'Malware analysis sandbox for Linux and Windows, built at GPCSSI. Runs a sample in a disposable QEMU VM, watches its behaviour and network traffic, scans it with YARA, and explains a 0–100 threat score. Qt desktop app and CLI.',
-    metric: 'KVM + WHPX backends · static & in-memory YARA · v0.6.1 installers for Windows & Linux',
+      'Malware analysis sandbox for Linux and Windows, built at GPCSSI. Runs a sample in a disposable QEMU VM, traces its behaviour, memory and network traffic, scans it with YARA, and explains a 0–100 threat score. Qt desktop app and CLI.',
+    metric: 'eBPF & Sysmon tracing · Volatility memory forensics · MITRE ATT&CK mapping · Suricata & Sigma rules',
     tags: ['Python', 'QEMU', 'YARA', 'PySide6'],
     repo: 'https://github.com/ogshrug/YEMU',
+    live: 'https://yemu.armaanguha.com/',
     year: 2026,
   },
   {
@@ -69,11 +70,32 @@ export const featured: Project[] = [
     year: 2026,
   },
   {
+    name: 'Sneh',
+    blurb:
+      'Small, fast Arch Linux + Hyprland system for old machines, including ones with no monitor. Flash a USB stick and it installs itself unattended or through a graphical installer, with a desktop that AI coding agents can see and drive over SSH.',
+    metric: '~0.7 GB RAM at idle · 1.8 GB on disk · online or fully offline install',
+    tags: ['Arch Linux', 'Hyprland', 'Shell', 'Python'],
+    repo: 'https://github.com/ogshrug/sneh-os',
+    live: 'https://sneh.armaanguha.com/',
+    year: 2026,
+  },
+  {
+    name: 'FlatDocScanner',
+    blurb:
+      'Android document and book scanner that works entirely on the phone. Outlines the page live, auto-captures when you hold still, splits book spreads at the spine and flattens curved pages with a neural network. No account, no upload.',
+    metric: 'Learned page detection · on-device OCR · searchable PDF export · optional build running on Ferrite',
+    tags: ['Kotlin', 'CameraX', 'ONNX Runtime', 'ML Kit'],
+    repo: 'https://github.com/ogshrug/FlatDocScanner',
+    live: 'https://github.com/ogshrug/FlatDocScanner/releases/latest',
+    year: 2026,
+  },
+  {
     name: 'Enigma QOTD',
     blurb:
       'Daily question-of-the-day quiz. Players sign in with Google and answer the day’s question, admins post new ones, and answers are graded automatically with manual override.',
     metric: 'Google auth · keyword auto-grading in a Postgres trigger · row-level security',
     tags: ['React', 'Vite', 'Supabase', 'Postgres'],
+    repo: 'https://github.com/ogshrug/Enigma-QOTD',
     live: 'https://dailyquizdpsn.vercel.app/',
     year: 2026,
   },
@@ -90,7 +112,7 @@ export const featured: Project[] = [
   },
 ]
 
-const [acoustic, ferrite, yemu, wclop, enigma, krishi] = featured
+const [acoustic, ferrite, yemu, wclop, sneh, flatdoc, enigma, krishi] = featured
 
 // Full project list, grouped on /projects.
 export const projectGroups: { title: string; items: Project[] }[] = [
@@ -112,15 +134,10 @@ export const projectGroups: { title: string; items: Project[] }[] = [
     title: 'Apps',
     items: [
       wclop,
-      {
-        name: 'FlatDocScanner',
-        blurb:
-          'Android document and book scanner. Outlines the page live, auto-captures when you hold still, splits book spreads at the spine and flattens curved pages with an on-device neural network. No account, no upload, no internet permission.',
-        tags: ['Kotlin', 'CameraX', 'ONNX Runtime', 'ML Kit'],
-        year: 2026,
-      },
+      flatdoc,
     ],
   },
+  { title: 'Systems', items: [sneh] },
   {
     title: 'Web',
     items: [
